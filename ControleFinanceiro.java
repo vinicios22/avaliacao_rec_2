@@ -12,3 +12,28 @@ public class ControleFinanceiro {
         double totalDespesas = 0;
         String historicoDespesas = "";
 
+ // Variáveis da meta financeira
+        String nomeMeta = "Nenhuma meta cadastrada";
+        double objetivoMeta = 0;
+        double guardadoMeta = 0;
+
+        int opcao = 0;
+
+        // Mantém o menu ativo até o usuário escolher sair (opção 6)
+        while (opcao != 6) {
+            // Limpa o terminal antes de exibir o menu novamente
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+
+            System.out.println("=== GESTÃO FINANCEIRA PESSOAL ===");
+            System.out.println("1 - Registrar Entrada (Salário/Receita)");
+            System.out.println("2 - Lançar Pagamento de Despesa");
+            System.out.println("3 - Definir Objetivo Financeiro");
+            System.out.println("4 - Reservar Dinheiro para o Objetivo");
+            System.out.println("5 - Consultar Extrato e Resumo");
+            System.out.println("6 - Encerrar Programa");
+            System.out.print("Selecione a opção desejada: ");
+            opcao = scanner.nextInt();
+            scanner.nextLine(); // Consome a quebra de linha pendente no buffer
+
+
