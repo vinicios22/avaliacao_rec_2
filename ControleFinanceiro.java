@@ -130,3 +130,48 @@ case 2:
                     if (objetivoMeta > 0 && guardadoMeta >= objetivoMeta) {
                         status = "Alcançada!";
                     }
+// Exibe o relatório completo na tela
+                    System.out.println("\n==========================================");
+                    System.out.println("          EXTRATO GERAL DA CONTA          ");
+                    System.out.println("==========================================");
+                    System.out.println("Total de Entradas: R$ " + totalReceitas);
+                    System.out.println("------------------------------------------");
+                    System.out.println("HISTÓRICO DE SAÍDAS:");
+                    if (historicoDespesas.equals("")) {
+                        System.out.println(" - Nenhum pagamento registrado até o momento");
+                    } else {
+                        System.out.print(historicoDespesas);
+                    }
+                    System.out.println("Total de Saídas: R$ " + totalDespesas);
+                    System.out.println("------------------------------------------");
+                    System.out.println("OBJETIVO ATUAL: " + nomeMeta);
+                    System.out.println(" - Valor Total: R$ " + objetivoMeta);
+                    System.out.println(" - Total Reservado: R$ " + guardadoMeta);
+                    System.out.println(" - Falta Juntar: R$ " + restante);
+                    System.out.println(" - Percentual Concluído: " + progresso + "%");
+                    System.out.println(" - Situação: " + status);
+                    System.out.println("------------------------------------------");
+                    System.out.println("SALDO LIVRE EM CONTA: R$ " + saldo);
+                    System.out.println("==========================================");
+
+                    if (opcao == 6) {
+                        System.out.println("Aplicação finalizada. Até logo!");
+                    }
+                    break;
+
+                default:
+                    System.out.println("Opção não reconhecida! Escolha um número entre 1 e 6.");
+                    break;
+            }
+
+            // Aguarda o usuário pressionar ENTER antes de limpar a tela e voltar ao menu
+            if (opcao != 6) {
+                System.out.print("\nAperte ENTER para retornar ao menu principal...");
+                scanner.nextLine();
+            }
+        }
+
+        // Encerra o leitor de entrada
+        scanner.close();
+    }
+}
