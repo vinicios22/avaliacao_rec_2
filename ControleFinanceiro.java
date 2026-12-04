@@ -50,3 +50,38 @@ switch (opcao) {
                         totalReceitas += valorReceita;
                         System.out.println("Entrada registrada no seu saldo!");
                     }
+case 2:
+                    // Registra uma saída e adiciona o item ao histórico de despesas
+                    System.out.print("Descrição da despesa: ");
+                    String nomeDespesa = scanner.nextLine();
+                    System.out.print("Valor a pagar: R$ ");
+                    double valorDespesa = scanner.nextDouble();
+                    scanner.nextLine(); // Consome a quebra de linha pendente
+
+                    if (valorDespesa <= 0) {
+                        System.out.println("Atenção: O valor da despesa deve ser maior que zero.");
+                    } else if (valorDespesa > saldo) {
+                        System.out.println("Atenção: Você não possui saldo suficiente para essa conta.");
+                    } else {
+                        saldo -= valorDespesa;
+                        totalDespesas += valorDespesa;
+                        historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
+                        System.out.println("Pagamento realizado com sucesso!");
+                    }
+                    break;
+
+                case 3:
+                    // Define o nome e o valor alvo da meta financeira
+                    System.out.print("Qual é o nome do seu objetivo? ");
+                    nomeMeta = scanner.nextLine();
+                    System.out.print("Quanto você precisa juntar? R$ ");
+                    double valorMeta = scanner.nextDouble();
+                    scanner.nextLine(); // Consome a quebra de linha pendente
+
+                    if (valorMeta <= 0) {
+                        System.out.println("Atenção: O valor da meta deve ser positivo.");
+                    } else {
+                        objetivoMeta = valorMeta;
+                        System.out.println("Objetivo financeiro definido!");
+                    }
+                    break;
