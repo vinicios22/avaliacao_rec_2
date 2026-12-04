@@ -36,4 +36,17 @@ public class ControleFinanceiro {
             opcao = scanner.nextInt();
             scanner.nextLine(); // Consome a quebra de linha pendente no buffer
 
+switch (opcao) {
+                case 1:
+                    // Registra uma nova entrada de dinheiro no saldo
+                    System.out.print("Informe o valor recebido: R$ ");
+                    double valorReceita = scanner.nextDouble();
+                    scanner.nextLine(); // Consome a quebra de linha pendente
 
+                    if (valorReceita <= 0) {
+                        System.out.println("Atenção: O valor informado precisa ser superior a zero.");
+                    } else {
+                        saldo += valorReceita;
+                        totalReceitas += valorReceita;
+                        System.out.println("Entrada registrada no seu saldo!");
+                    }
