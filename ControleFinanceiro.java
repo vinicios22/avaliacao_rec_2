@@ -85,3 +85,48 @@ case 2:
                         System.out.println("Objetivo financeiro definido!");
                     }
                     break;
+
+ case 4:
+                    // Transfere parte do saldo disponível para a reserva da meta
+                    if (objetivoMeta <= 0) {
+                        System.out.println("Atenção: Crie um objetivo na opção 3 antes de guardar dinheiro.");
+                    } else {
+                        System.out.print("Quanto deseja transferir para a meta? R$ ");
+                        double valorGuardar = scanner.nextDouble();
+                        scanner.nextLine(); // Consome a quebra de linha pendente
+
+                        if (valorGuardar <= 0) {
+                            System.out.println("Atenção: Digite um valor maior que zero.");
+                        } else if (valorGuardar > saldo) {
+                            System.out.println("Atenção: Saldo disponível insuficiente para essa reserva.");
+                        } else {
+                            saldo -= valorGuardar;
+                            guardadoMeta += valorGuardar;
+                            System.out.println("Dinheiro reservado com sucesso!");
+                            if (guardadoMeta >= objetivoMeta) {
+                                System.out.println("Excelente! Você alcançou 100% do seu objetivo!");
+                            }
+                        }
+                    }
+                    break;
+
+                case 5:
+                    // Segue direto para o bloco do caso 6 para exibir o resumo financeiro
+                case 6:
+                    // Calcula quanto ainda falta para atingir o objetivo
+                    double restante = objetivoMeta - guardadoMeta;
+                    if (restante < 0) {
+                        restante = 0;
+                    }
+
+                    // Calcula o percentual concluído da meta
+                    double progresso = 0;
+                    if (objetivoMeta > 0) {
+                        progresso = (guardadoMeta / objetivoMeta) * 100;
+                    }
+
+                    // Atualiza o status caso a meta já tenha sido alcançada
+                    String status = "Em progresso";
+                    if (objetivoMeta > 0 && guardadoMeta >= objetivoMeta) {
+                        status = "Alcançada!";
+                    }
